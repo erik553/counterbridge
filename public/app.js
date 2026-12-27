@@ -67,7 +67,7 @@ $("recognizeBtn").onclick = async () => {
     let body = { sampleId: $("sampleSel").value, model: $("modelSel").value };
     const file = $("videoFile").files[0];
     if (file) {
-      if (file.size > 25_000_000) throw new Error("Demo limit: video must be under 25 MB (about a minute).");
+      if (file.size > 3_000_000) throw new Error("Demo limit: video must be under 3 MB (a short 15-30 second clip).");
       body = { sampleId: "upload", model: body.model, mimeType: file.type || "video/mp4",
         base64Video: await new Promise((res, rej) => {
           const fr = new FileReader();
