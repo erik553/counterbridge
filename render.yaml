@@ -1,0 +1,14 @@
+# One-click judge host (Render free web service). Set SIGN_SPEAK_API_KEY in
+# the dashboard only, never in this file. Keep the service up through 5 Jan 2027.
+services:
+  - type: web
+    name: counterbridge
+    runtime: node
+    plan: free
+    buildCommand: "true"
+    startCommand: node server.mjs
+    envVars:
+      - key: SIGN_SPEAK_MODE
+        value: live
+      - key: SIGN_SPEAK_API_KEY
+        sync: false

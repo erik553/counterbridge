@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CounterBridge — two-way sign communication for service counters</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header>
+  <h1>CounterBridge</h1>
+  <p class="tagline">A Deaf customer signs. Staff speak or type. Both sides read, confirm, and keep a written summary.</p>
+  <p id="modeBanner" class="banner" role="status">Checking API mode…</p>
+  <div class="settings" aria-label="Accessibility settings">
+    <button id="fontBtn" type="button">Larger text</button>
+    <button id="contrastBtn" type="button" aria-pressed="false">High contrast</button>
+    <button id="motionBtn" type="button" aria-pressed="false">Reduce motion</button>
+  </div>
+</header>
+
+<main>
+  <section aria-labelledby="flowH">
+    <h2 id="flowH">1 · Choose the counter</h2>
+    <div id="flows" class="chips" role="group" aria-label="Counter type"></div>
+    <p id="flowHint" class="hint"></p>
+  </section>
+
+  <div class="grid">
+    <section aria-labelledby="signH" class="card">
+      <h2 id="signH">2 · Customer signs → text</h2>
+      <label>Try a sample signed message
+        <select id="sampleSel">
+          <option value="pharmacy">Pharmacy pickup</option>
+          <option value="clinic">Clinic check-in</option>
+          <option value="library">Library help</option>
+        </select>
+      </label>
+      <label>…or upload a signing video (landscape, waist-up, normal speed)
+        <input id="videoFile" type="file" accept="video/*">
+      </label>
+      <video id="preview" controls hidden playsinline></video>
+      <label>IRIS 5 model
+        <select id="modelSel">
+          <option value="iris.5.glance">Glance — balanced</option>
+          <option value="iris.5.view" selected>View — more accurate</option>
+          <option value="iris.5.gaze">Gaze — most accurate, long video</option>
+          <option value="iris.5.glimpse">Glimpse — fastest</option>
+        </select>
+      </label>
+      <button id="recognizeBtn" class="primary" type="button">Translate signing</button>
+      <div id="recognized" aria-live="polite"></div>
+      <label>Confirm before staff hear it — edit if the recognition is wrong
+        <textarea id="confirmText" rows="3" placeholder="Recognized text appears here for the customer to confirm"></textarea>
+      </label>
+      <div class="row">
+        <button id="speakBtn" type="button">🔊 Speak confirmed text</button>
+        <button id="addSignBtn" type="button">Add to conversation</button>
+      </div>
+    </section>
+
+    <section aria-labelledby="staffH" class="card">
+      <h2 id="staffH">3 · Staff reply → captions + signing avatar</h2>
+      <div id="phraseChips" class="chips" aria-label="Common staff phrases"></div>
+      <label>Staff message (type, or use the microphone)
+        <textarea id="staffText" rows="3" maxlength="280" placeholder="e.g. Your prescription is ready. Take one tablet twice a day with food."></textarea>
+      </label>
+      <div class="row">
+        <button id="micBtn" type="button">🎙 Dictate</button>
+        <button id="avatarBtn" class="primary" type="button">Show as signing avatar</button>
+      </div>
+      <div id="avatarBox" aria-live="polite">
+        <p class="hint">The avatar video appears here. Captions are always shown — never audio-only.</p>
+      </div>
+      <button id="addStaffBtn" type="button">Add reply to conversation</button>
+    </section>
+  </div>
+
+  <section aria-labelledby="clarifyH" class="card">
+    <h2 id="clarifyH">4 · If anything is unclear</h2>
+    <div class="row">
+      <button class="clarify" type="button">Please repeat that</button>
+      <button class="clarify" type="button">Please write it down</button>
+      <button class="clarify" type="button">Slower, please</button>
+      <button id="interpreterBtn" type="button" class="warn">Request a qualified interpreter</button>
+    </div>
+    <p id="interpreterNote" class="hint" hidden>
+      CounterBridge is for short everyday transactions. For medical decisions, legal matters,
+      emergencies, or anything you are unsure about, staff should book a qualified sign language
+      interpreter and not rely on automatic translation.
+    </p>
+  </section>
+
+  <section aria-labelledby="logH" class="card">
+    <h2 id="logH">Conversation summary</h2>
+    <ol id="log"></ol>
+    <div class="row">
+      <button id="downloadBtn" type="button">Download summary (.txt)</button>
+      <button id="clearBtn" type="button">Clear everything (nothing is stored)</button>
+    </div>
+    <p class="hint">Privacy: this demo keeps the conversation only in this browser tab.
+    Clearing it deletes it. A production deployment should set a no-retention policy on API requests.</p>
+  </section>
+</main>
+
+<footer>
+  <p>Built for the Sign-Speak IRIS 5 Hackathon. Recognition: IRIS 5 via <code>POST /v1/sign/translations</code>;
+  avatar: <code>POST /v1/sign/generations</code>. Demo estimates use official list rates
+  (View $0.20/min, avatar $0.40/min) so a counter can budget per transaction.</p>
+</footer>
+<script src="app.js"></script>
+</body>
+</html>
